@@ -13,8 +13,8 @@
 
 CC     = gcc
 CFLAGS = -std=c11 -Wall -Wextra
-SRCS   = main.c store.c
-HDRS   = store.h
+SRCS   = main.c product.c batch.c import.c cart.c checkout.c report.c storage.c
+HDRS   = inventory.h
 
 inventory: $(SRCS) $(HDRS)
 	$(CC) $(CFLAGS) $(SRCS) -o inventory -lm
