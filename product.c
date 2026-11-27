@@ -1,9 +1,10 @@
+//store create, delete, product
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "inventory.h"
 
-void store_init(Store *s){
+void store_init(Store *s){//main.c store_clear
     s->products = NULL;
     s->carts = NULL;
     s->promo.active = 0;
@@ -17,7 +18,7 @@ void store_init(Store *s){
     s->gift_cost = 0;
 }
 
-void store_clear(Store *s){
+void store_clear(Store *s){//free all memory and call init | main.c(quit), cmd_load
     Product *p = s->products;
 
     cart_close_all(s);
@@ -31,6 +32,7 @@ void store_clear(Store *s){
 }
 
 Product *product_find(const Store *s, const char *pid){
+    //find by id, return if reached larger id(id is arranged
     Product *p = s->products;
 
     while(p != NULL){
@@ -45,16 +47,18 @@ Product *product_find(const Store *s, const char *pid){
     }
     return NULL;
 }
-
 Product *product_get_or_create(Store *s, const char *pid, const char *name){
-    Product **link = &s->products;
+    //find id, create one if no | import, load
+    Product *prev = NULL;
+    Product *cur = s->products;
     Product *p;
 
-    while(*link != NULL && strcmp((*link)->id, pid) < 0){
-        link = &(*link)->next;
+    while(cur != NULL && strcmp(cur->id, pid) < 0){
+        prev = cur;
+        cur = cur->next;
     }
-    if(*link != NULL && strcmp((*link)->id, pid) == 0){
-        return *link;
+    if(cur != NULL && strcmp(cur->id, pid) == 0){
+        return cur;
     }
     p = malloc(sizeof *p);
     if(p == NULL){
@@ -65,12 +69,18 @@ Product *product_get_or_create(Store *s, const char *pid, const char *name){
     p->price = NO_PRICE;
     p->head = NULL;
     p->tail = NULL;
-    p->next = *link;
-    *link = p;
+    p->next = cur;
+    if(prev == NULL){
+        s->products = p;
+    }
+    else{
+        prev->next = p;
+    }
     return p;
 }
 
 void cmd_price(Store *s, const char *pid, int price){
+    //upadte price
     Product *p = product_find(s, pid);
 
     if(p == NULL){
@@ -82,6 +92,7 @@ void cmd_price(Store *s, const char *pid, int price){
 }
 
 void cmd_promo(Store *s, const char *a, int n, const char *b, int p){
+    //store and marked promo
     s->promo.active = 1;
     snprintf(s->promo.a, sizeof s->promo.a, "%s", a);
     s->promo.n = n;

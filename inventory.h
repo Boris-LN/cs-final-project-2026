@@ -1,3 +1,4 @@
+//6767
 #ifndef INVENTORY_H
 #define INVENTORY_H
 
@@ -17,7 +18,7 @@ typedef struct Product {
     char id[ID_SIZE];
     char name[NAME_SIZE];
     int price;
-    Batch *head, *tail;
+    Batch *head, *tail;//append can directly add
     struct Product *next;
 } Product;
 
@@ -47,7 +48,7 @@ typedef struct {
     Promo promo;
     int next_batch_id;
     int revenue;
-    int cogs;
+    int cogs;//costs of goods sold
     int gift_cost;
 } Store;
 

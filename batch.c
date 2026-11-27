@@ -1,3 +1,4 @@
+//batch order
 #include <stdlib.h>
 #include "inventory.h"
 
@@ -20,7 +21,7 @@ Batch *batch_append(Product *p, int id, int qty, int unit_cost){
     return b;
 }
 
-void batch_pop_front(Product *p){
+void batch_pop_front(Product *p){//free first after use
     Batch *b = p->head;
 
     if(b == NULL){
@@ -39,7 +40,7 @@ void batch_free_all(Product *p){
     }
 }
 
-int product_stock(const Product *p){
+int product_stock(const Product *p){//how many stoc remain
     int total = 0;
     const Batch *b;
 
@@ -49,7 +50,7 @@ int product_stock(const Product *p){
     return total;
 }
 
-int product_value(const Product *p){
+int product_value(const Product *p){//stock*cost
     int total = 0;
     const Batch *b;
 
@@ -59,12 +60,12 @@ int product_value(const Product *p){
     return total;
 }
 
-int batch_take(Product *p, int qty){
+int batch_take(Product *p, int qty){//take from old batch
     int cost = 0;
 
     while(qty > 0 && p->head != NULL){
         Batch *b = p->head;
-        int take = b->qty < qty ? b->qty : qty;
+        int take = b->qty < qty ? b->qty : qty;//use smaller
 
         cost += take * b->unit_cost;
         b->qty -= take;

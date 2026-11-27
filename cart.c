@@ -14,7 +14,7 @@ Cart *cart_find(const Store *s, const char *cid){
     return NULL;
 }
 
-void cmd_cart(Store *s, const char *cid){
+void cmd_cart(Store *s, const char *cid){//add
     Cart *c = malloc(sizeof *c);
 
     if(c == NULL){
@@ -29,7 +29,8 @@ void cmd_cart(Store *s, const char *cid){
 
 void cmd_add(Store *s, const char *cid, const char *pid, int qty){
     Cart *c = cart_find(s, cid);
-    CartItem **link;
+    CartItem *prev = NULL;
+    CartItem *cur;
     CartItem *item;
 
     if(c == NULL){
@@ -40,23 +41,29 @@ void cmd_add(Store *s, const char *cid, const char *pid, int qty){
         printf("ERR NO_PRODUCT\n");
         return;
     }
-    link = &c->items;
-    while(*link != NULL && strcmp((*link)->pid, pid) < 0){
-        link = &(*link)->next;
+    cur = c->items;
+    while(cur != NULL && strcmp(cur->pid, pid) < 0){
+        prev = cur;
+        cur = cur->next;
     }
-    if(*link != NULL && strcmp((*link)->pid, pid) == 0){
-        item = *link;
+    if(cur != NULL && strcmp(cur->pid, pid) == 0){
+        item = cur;
         item->qty += qty;
     }
-    else{
+    else{//product not in cart
         item = malloc(sizeof *item);
         if(item == NULL){
             exit(1);
         }
         snprintf(item->pid, sizeof item->pid, "%s", pid);
         item->qty = qty;
-        item->next = *link;
-        *link = item;
+        item->next = cur;//id small to big
+        if(prev == NULL){
+            c->items = item;
+        }
+        else{
+            prev->next = item;
+        }
     }
     printf("OK ADD %s %s %d\n", cid, pid, item->qty);
 }
@@ -81,7 +88,7 @@ void cart_close(Store *s, Cart *c){
         prev = cur;
         cur = cur->next;
     }
-    if(prev == NULL){ //c = s->carts(head)
+    if(prev == NULL){ //when c = carts head
         s->carts = c->next;
     }
     else{

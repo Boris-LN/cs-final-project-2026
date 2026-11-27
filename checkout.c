@@ -2,12 +2,12 @@
 #include <string.h>
 #include "inventory.h"
 
-static Product *pick_gift(const Store *s){
+static Product *pick_gift(const Store *s){//only here
     Product *best = NULL;
     Product *p;
 
     for(p = s->products; p != NULL; p = p->next){
-        if(p->price == NO_PRICE || p->head == NULL){
+        if(p->price == NO_PRICE || p->head == NULL){//p->head is oldest batch
             continue;
         }
         if(best == NULL || p->price - p->head->unit_cost < best->price - best->head->unit_cost){
@@ -72,7 +72,7 @@ void cmd_checkout(Store *s, const char *cid){
     printf("TOTAL %d\n", total);
     printf("COST %d\n", cost);
 
-    gifts = total / 1000;
+    gifts = total / 1000;//how many
     for(i = 0; i < gifts; i++){
         int unit_cost;
 

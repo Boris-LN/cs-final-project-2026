@@ -22,20 +22,20 @@ void cmd_import(Store *s, const char *filename){
         Product *p;
 
         line[strcspn(line, "\r\n")] = '\0';
-        sep1 = strstr(line, "###");
+        sep1 = strstr(line, "###");//name
         if(sep1 == NULL){
             continue;
         }
-        sep2 = strstr(sep1 + 3, "@@@");
+        sep2 = strstr(sep1 + 3, "@@@");//qty
         if(sep2 == NULL){
             continue;
         }
-        sep3 = strstr(sep2 + 3, "&&&");
+        sep3 = strstr(sep2 + 3, "&&&");//cost
         if(sep3 == NULL){
             continue;
         }
 
-        len = (size_t)(sep1 - line);
+        len = (size_t)(sep1 - line);//pid len
         if(len >= sizeof pid){
             len = sizeof pid - 1;
         }
